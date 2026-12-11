@@ -8,9 +8,15 @@ import (
 	mattermost "middleware/delivery/mattermost"
 	"middleware/internal/config"
 	httptransport "middleware/transport/http"
+
+	"github.com/joho/godotenv"
 )
 
 func main() {
+	if err := godotenv.Load(); err != nil {
+		log.Println("Ошибка .env")
+	}
+
 	cfg := config.Load()
 
 	if cfg.MattermostWebhookURL == "" {
